@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-nunito), 'Nunito', system-ui, sans-serif;
+  --font-display: var(--font-fredoka), 'Fredoka', system-ui, sans-serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-board: var(--board);
+  --color-board-line: var(--board-line);
+  --color-board-ink: var(--board-ink);
+  --color-ludo-red: var(--ludo-red);
+  --color-ludo-green: var(--ludo-green);
+  --color-ludo-yellow: var(--ludo-yellow);
+  --color-ludo-blue: var(--ludo-blue);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  /* Walnut game-table */
+  --background: oklch(0.23 0.025 45);
+  --foreground: oklch(0.96 0.018 85);
+  --card: oklch(0.29 0.03 45);
+  --card-foreground: oklch(0.96 0.018 85);
+  --popover: oklch(0.29 0.03 45);
+  --popover-foreground: oklch(0.96 0.018 85);
+  --primary: oklch(0.85 0.15 85);
+  --primary-foreground: oklch(0.22 0.03 45);
+  --secondary: oklch(0.35 0.03 45);
+  --secondary-foreground: oklch(0.96 0.018 85);
+  --muted: oklch(0.33 0.03 45);
+  --muted-foreground: oklch(0.78 0.03 70);
+  --accent: oklch(0.36 0.035 45);
+  --accent-foreground: oklch(0.96 0.018 85);
+  --destructive: oklch(0.65 0.2 27);
+  --border: oklch(0.4 0.03 45);
+  --input: oklch(0.42 0.03 45);
+  --ring: oklch(0.85 0.15 85);
+  --radius: 0.875rem;
+
+  /* Board surface + player colours */
+  --board: oklch(0.97 0.012 85);
+  --board-line: oklch(0.83 0.025 70);
+  --board-ink: oklch(0.25 0.03 45);
+  --ludo-red: oklch(0.6 0.2 27);
+  --ludo-green: oklch(0.62 0.15 150);
+  --ludo-yellow: oklch(0.83 0.16 85);
+  --ludo-blue: oklch(0.57 0.16 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@keyframes token-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--board-ink) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--board-ink) 0%, transparent);
+  }
+}
+
+@keyframes token-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12%;
+  }
+}
+
+@keyframes dice-tumble {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-18deg) scale(0.9);
+  }
+  50% {
+    transform: rotate(14deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(-8deg) scale(0.95);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-token-movable {
+  animation:
+    token-pulse 1.2s ease-in-out infinite,
+    token-bob 1.2s ease-in-out infinite;
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 0.6s ease-in-out;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-token-movable,
+  .animate-dice-tumble,
+  .animate-pop-in {
+    animation: none;
+  }
+}
