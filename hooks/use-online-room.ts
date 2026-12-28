@@ -10,6 +10,7 @@ import {
   currentPlayer,
 } from '@/lib/ludo/engine'
 import { useAutoPlay } from './use-auto-play'
+import { safeSessionStorage } from '@/lib/safe-storage'
 
 export interface RoomPlayer {
   id: string
@@ -53,10 +54,10 @@ export function normalizeCode(raw: string) {
 
 function getClientId() {
   const key = 'ludo-client-id'
-  let id = sessionStorage.getItem(key)
+  let id = safeSessionStorage.get(key)
   if (!id) {
     id = crypto.randomUUID()
-    sessionStorage.setItem(key, id)
+    safeSessionStorage.set(key, id)
   }
   return id
 }

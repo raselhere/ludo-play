@@ -4,6 +4,7 @@ import { LogOut } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import { useDisplayedTokens } from '@/hooks/use-displayed-tokens'
+import { useGameSounds } from '@/hooks/use-sound'
 import { COLOR_TEXT } from '@/lib/ludo/colors'
 import {
   type Color,
@@ -19,6 +20,7 @@ import { Dice } from './dice'
 import { GameOver } from './game-over'
 import { HowToPlay } from './how-to-play'
 import { PlayerCard } from './player-card'
+import { SoundToggle } from './sound-toggle'
 
 export interface SeatMeta {
   isYou?: boolean
@@ -52,6 +54,7 @@ export function GameView({
   isLocal,
 }: GameViewProps) {
   const displayTokens = useDisplayedTokens(game.tokens)
+  useGameSounds(game, controlledColors)
   const player = currentPlayer(game)
   const isMine = controlledColors.includes(player.color) && !player.isBot
   const movable = useMemo(() => getMovableTokens(game), [game])
@@ -95,6 +98,7 @@ export function GameView({
         </h1>
         <div className="flex items-center gap-2">
           {topBar}
+          <SoundToggle />
           <Button variant="outline" size="lg" onClick={onLeave}>
             <LogOut data-icon="inline-start" />
             Leave

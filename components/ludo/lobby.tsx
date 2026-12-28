@@ -1,15 +1,17 @@
 'use client'
 
 import { Check, Copy, Crown, Link2, LogOut, Share2, UserPlus, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import type { RoomState } from '@/hooks/use-online-room'
 import { MAX_PLAYERS } from '@/hooks/use-online-room'
 import { COLOR_BG } from '@/lib/ludo/colors'
 import { COLOR_LABEL, colorsForPlayerCount } from '@/lib/ludo/engine'
+import { playSound } from '@/lib/ludo/sounds'
 import { cn } from '@/lib/utils'
 import { HowToPlay } from './how-to-play'
+import { SoundToggle } from './sound-toggle'
 
 interface LobbyProps {
   room: RoomState
@@ -54,16 +56,25 @@ export function Lobby({ room, myId, isHost, onStart, onKick, onLeave }: LobbyPro
 
   const emptySeats = MAX_PLAYERS - room.players.length
 
+  const joinedCount = useRef(room.players.length)
+  useEffect(() => {
+    if (room.players.length > joinedCount.current) playSound('enter')
+    joinedCount.current = room.players.length
+  }, [room.players.length])
+
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-5 px-4 py-6 sm:py-10">
       <header className="flex items-center justify-between">
         <h1 className="font-display text-2xl font-bold tracking-tight">
           Ludo <span className="text-primary">Night</span>
         </h1>
-        <Button variant="outline" size="lg" onClick={onLeave}>
-          <LogOut data-icon="inline-start" />
-          Leave
-        </Button>
+        <div className="flex items-center gap-2">
+          <SoundToggle />
+          <Button variant="outline" size="lg" onClick={onLeave}>
+            <LogOut data-icon="inline-start" />
+            Leave
+          </Button>
+        </div>
       </header>
 
       <section className="animate-pop-in rounded-3xl bg-card p-5 text-center sm:p-7" aria-labelledby="room-code-label">

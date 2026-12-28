@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useLocalGame } from '@/hooks/use-local-game'
 import { useOnlineRoom } from '@/hooks/use-online-room'
+import { useAudioUnlock } from '@/hooks/use-sound'
+import { safeLocalStorage } from '@/lib/safe-storage'
 import { GameView } from './game-view'
 import { HomeScreen } from './home-screen'
 import { LocalSetup } from './local-setup'
@@ -15,13 +17,14 @@ const NAME_KEY = 'ludo-player-name'
 export function LudoApp({ initialCode }: { initialCode?: string }) {
   const online = useOnlineRoom()
   const local = useLocalGame()
+  useAudioUnlock()
   const [screen, setScreen] = useState<'home' | 'local-setup'>('home')
-  const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? '')
+  const [name, setName] = useState(() => safeLocalStorage.get(NAME_KEY) ?? '')
   const [inviteCode, setInviteCode] = useState(initialCode)
 
   const updateName = (value: string) => {
     setName(value)
-    localStorage.setItem(NAME_KEY, value)
+    safeLocalStorage.set(NAME_KEY, value)
   }
 
   const roomCode = online.room?.code
